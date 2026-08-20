@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1beec911e42ef9f4fa78e517ed165310, type: 3}
+  m_Name: BalanceVelocityCoPDemo
+  m_EditorClassIdentifier: XRIL.PosturalPrivacy::XRIL.PosturalPrivacy.TaskProfile
+  profileId: cop-balance-velocity-demo
+  policyVersion: 0.1
+  validationStatus: 0
+  declaredTask: CoP Balance Velocity Monitoring
+  taskDescription: Release AP CoP mean absolute velocity for balance monitoring.
+  allowedMetrics: 04000000
+  datasetName: Live BTrackS Demo
+  datasetVersion: prototype-v1
+  validationProtocol: Live software/hardware integration demo; not empirically validated.
+  utilityMetric: Not specified
+  utilityDirection: 0
+  fullUtilityScore: -1
+  releasedUtilityScore: -1
+  utilityBudgetPercent: 5
+  observedUtilityDegradationPercent: -1
+  privacyMetric: Top-1 re-identification rate
+  attackerFamilies: Not specified
+  fullPrivacyScorePercent: -1
+  releasedPrivacyScorePercent: -1
+  relativePrivacyReductionPercent: -1
+  validationDate: Not validated
+  validationNotes: Prototype profile. No empirical validation attached.

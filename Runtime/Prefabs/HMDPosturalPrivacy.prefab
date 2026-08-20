@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6693338991632936437
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2346406864912204993}
+  - component: {fileID: 6998837775465506548}
+  - component: {fileID: 4026337304234471683}
+  - component: {fileID: 8927437001739205225}
+  - component: {fileID: 9178490580053622475}
+  - component: {fileID: 6368678385292552936}
+  - component: {fileID: 6335965455733970963}
+  m_Layer: 0
+  m_Name: HMDPosturalPrivacy
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2346406864912204993
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6693338991632936437}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0, y: -0, z: -0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6998837775465506548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6693338991632936437}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43b988f60f08a5c4f9843fa6b959971c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: XRIL.PosturalPrivacy::XRIL.PosturalPrivacy.TransformHeadTelemetrySource
+  targetTransform: {fileID: 0}
+  sampleRateHz: 50
+  coordinateSpace: 0
+--- !u!114 &4026337304234471683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6693338991632936437}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb41ae0caaeb0f14e83bb994491f0e18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: XRIL.PosturalPrivacy::XRIL.PosturalPrivacy.TelemetryDebugProbe
+  logIntervalSeconds: 1
+  source: {fileID: 0}
+--- !u!114 &8927437001739205225
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6693338991632936437}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c455d0d258e2a24ba13568f01342686, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: XRIL.PosturalPrivacy::XRIL.PosturalPrivacy.RollingPosturalMetricExtractor
+  telemetrySource: {fileID: 0}
+  windowSeconds: 10
+  computeIntervalSeconds: 1
+  axis: 1
+  logMetrics: 1
+--- !u!114 &9178490580053622475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6693338991632936437}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1780592246063742bd795d4b6c0191c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: XRIL.PosturalPrivacy::XRIL.PosturalPrivacy.TaskMinimalReleaseManager
+  inputType: 0
+  hmdMetricExtractor: {fileID: 0}
+  copMetricExtractor: {fileID: 0}
+  activeProfile: {fileID: 11400000, guid: ad82bc5799ec07647bca35b3a4c274d6, type: 2}
+--- !u!114 &6368678385292552936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6693338991632936437}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96fd37cb5af3c074bae7528316021632, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: XRIL.PosturalPrivacy::XRIL.PosturalPrivacy.EnvelopeEncryptedAnalyticsSender
+  releaseManager: {fileID: 9178490580053622475}
+  recipient: {fileID: 0}
+  host: 127.0.0.1
+  port: 5055
+  logEnvelope: 1
+--- !u!114 &6335965455733970963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6693338991632936437}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf3f15928f13c174c9f499cfeb371bad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: XRIL.PosturalPrivacy::XRIL.PosturalPrivacy.EnvelopeEncryptedClinicalRawSender
+  telemetrySource: {fileID: 6998837775465506548}
+  recipient: {fileID: 0}
+  host: 127.0.0.1
+  port: 5056
+  logEverySamples: 50

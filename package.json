@@ -1,0 +1,19 @@
+{
+  "name": "com.xril.posturalprivacy",
+  "version": "0.1.0",
+  "displayName": "Postural Privacy",
+  "description": "A Unity package for purpose-limited release of postural telemetry and analytics in XR applications.",
+  "unity": "2021.3",
+  "samples": [
+    {
+      "displayName": "HMD Postural Telemetry Example",
+      "description": "Task-minimal privacy protection for tracked HMD pose telemetry.",
+      "path": "Samples~/HMDExample"
+    },
+    {
+      "displayName": "Balance Board CoP Example",
+      "description": "Task-minimal privacy protection for center-of-pressure telemetry.",
+      "path": "Samples~/CoPExample"
+    }
+  ]
+}

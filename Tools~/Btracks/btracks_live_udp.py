@@ -6,14 +6,7 @@ Purpose
 Reads a BTrackS balance board through a PhidgetBridge 1046,
 computes calibrated center-of-pressure (CoP), and streams
 the live values to Unity over UDP.
-
-No CSV logging.
-No resampling.
-No LabVIEW.
-
-For a requested 50 Hz target on the older PhidgetBridge 1046,
-20 ms is not a supported data interval. The program therefore
-uses the next faster supported interval:
+The program uses the supported interval:
 
     16 ms = 62.5 Hz nominal native acquisition
 
@@ -49,15 +42,9 @@ from Phidget22.BridgeGain import BridgeGain
 from Phidget22.Devices.VoltageRatioInput import VoltageRatioInput
 
 
-# ============================================================
-# BTRACKS CALIBRATION
-# ============================================================
 
-# Calibration slopes from the existing BTrackS scripts.
-#
-# IMPORTANT:
-# We intentionally do NOT apply the original calibration
-# intercept after taring.
+# BTRACKS CALIBRATION
+
 #
 # If:
 #       Force = a*x + b
@@ -124,9 +111,9 @@ SENSOR_Y_CM = [
 MIN_FORCE_LBS = 5.0
 
 
-# ============================================================
+
 # ACQUISITION
-# ============================================================
+
 
 DEFAULT_TARGET_RATE_HZ = 50.0
 
@@ -137,17 +124,16 @@ PHIDGET_INTERVAL_QUANTUM_MS = 8
 DEFAULT_BASELINE_SECONDS = 2.0
 
 
-# ============================================================
+
 # UDP
-# ============================================================
+
 
 DEFAULT_UDP_HOST = "127.0.0.1"
 DEFAULT_UDP_PORT = 5057
 
 
-# ============================================================
+
 # GLOBAL BASELINE
-# ============================================================
 
 baseline = [
     0.0,
@@ -157,9 +143,8 @@ baseline = [
 ]
 
 
-# ============================================================
+
 # CLEANUP
-# ============================================================
 
 def close_channels(
     channels: list[VoltageRatioInput]
@@ -174,9 +159,9 @@ def close_channels(
             pass
 
 
-# ============================================================
+
 # PHIDGET INTERVAL
-# ============================================================
+
 
 def choose_native_interval_ms(
     target_rate_hz: float
@@ -224,9 +209,9 @@ def choose_native_interval_ms(
     return interval_ms
 
 
-# ============================================================
+
 # OPEN BTRACKS
-# ============================================================
+
 
 def open_channels(
     target_rate_hz: float
@@ -455,9 +440,9 @@ def open_channels(
     )
 
 
-# ============================================================
+
 # LOW-DRIFT WAIT
-# ============================================================
+
 
 def wait_until(
     deadline: float
@@ -990,7 +975,7 @@ def main() -> None:
 
 
             # ------------------------------------------------
-            # Send ONLY what the Unity BTrackS adapter expects
+            # Send what the Unity BTrackS adapter expects
             # ------------------------------------------------
 
             message = (
@@ -1128,10 +1113,10 @@ def main() -> None:
             )
 
 
-            # ------------------------------------------------
-            # If Windows delayed us badly, skip missed
-            # deadlines instead of creating drift.
-            # ------------------------------------------------
+            # 
+            # 
+            # 
+            # 
 
             now = (
                 time.perf_counter()

@@ -471,7 +471,6 @@ Window
 - Do not store recipient private keys in Unity assets.
 - Do not commit private-key JSON files.
 - Do not reuse the analytics key for clinical/raw access.
-- Raw HMD and raw CoP access are separate from task-minimal analytics release.
 - The package does not protect against a compromised trusted client that can
   directly access local raw telemetry.
 - The privacy properties of a TaskProfile depend on the offline validation
@@ -484,5 +483,3 @@ Window
 This package is a research prototype intended to demonstrate task-minimal
 release and cryptographic least-privilege separation for postural telemetry.
 
-It should not be interpreted as providing a formal privacy guarantee or as a
-production security certification.
